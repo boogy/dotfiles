@@ -1,3 +1,23 @@
+aws-refresh() {
+  if [[ -n $AWS_VAULT ]]; then
+    local p=$AWS_VAULT
+    eval "$(AWS_VAULT= aws-vault export --format=export-env "$p")"
+  elif [[ -n $AWS_PROFILE ]]; then
+    assume --no-cache "$AWS_PROFILE"
+  else
+    echo "no active AWS session" >&2; return 1
+  fi
+}
+alias refresh=aws-refresh
+
+aws-logout() {
+  if [[ -n $AWS_VAULT ]]; then
+    unset AWS_VAULT AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN AWS_CREDENTIAL_EXPIRATION AWS_SESSION_EXPIRATION
+  fi
+  assume --unset
+}
+alias logout=aws-logout
+
 # Go to the root of the repository
 cdr() {
   local root
@@ -185,4 +205,5 @@ repobrowse() {
 
   "$browser_cmd" "$url"
 }
+
 

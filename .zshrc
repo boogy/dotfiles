@@ -306,3 +306,6 @@ eval "$(mise activate zsh)"
 # export ripgrep configuration file
 export RIPGREP_CONFIG_PATH="$HOME/.ripgreprc"
 
+
+
+complete -o nospace -C /opt/homebrew/bin/wizcli wizcli

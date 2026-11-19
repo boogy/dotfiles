@@ -76,10 +76,11 @@ command -v docker >/dev/null 2>&1 && {
   # Update all docker images
   # and delete none
   function diu {
-    docker images | awk '{print $1}' | while read line; do docker pull $line; done
-    if docker images | grep -q "<none>"; then
-      delnone
-    fi
+    echo "[+] Updating all docker images"
+    echo "[+]"
+    docker images --format '{{.Repository}}' | grep -v '^<none>$' | while read -r line; do
+     docker pull "$line"
+    done
   }
 
   function drun {
